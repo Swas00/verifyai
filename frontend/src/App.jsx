@@ -3,10 +3,16 @@ import { AuthProvider, useAuth } from "./hooks/useAuth.jsx";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import CaseDetail from "./pages/CaseDetail";
+import Blacklist from "./pages/Blacklist";
 
 function RequireAuth({ children }) {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? children : <Navigate to="/login" replace />;
+}
+
+function RequireAdmin({ children }) {
+  const { officer } = useAuth();
+  return officer?.role === "admin" ? children : <Navigate to="/" replace />;
 }
 
 function AppRoutes() {
@@ -26,6 +32,16 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <CaseDetail />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/blacklist"
+        element={
+          <RequireAuth>
+            <RequireAdmin>
+              <Blacklist />
+            </RequireAdmin>
           </RequireAuth>
         }
       />

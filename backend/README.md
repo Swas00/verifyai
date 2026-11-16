@@ -47,6 +47,8 @@ npm run dev      # node --watch server.js (restarts on file change)
 | POST | `/api/screening/screen` | Bearer | multipart `document` + `selfie` files |
 | GET | `/api/cases` | Bearer | paginated, `?page=&limit=` |
 | GET | `/api/cases/:id` | Bearer | |
+| GET/POST | `/api/blacklist` | Admin | list (`?q=` surname prefix, paginated) / create |
+| PUT/DELETE | `/api/blacklist/:id` | Admin | update / remove |
 | GET | `/api/audit/verify` | Bearer | walks the hash chain, reports the first break if any |
 
 ## The audit log
@@ -83,8 +85,7 @@ instance on a random port; the ml-service is stubbed.
 
 ## Known limitations (Phase 2)
 
-- `Blacklist` model exists for the Phase 3 admin panel but has no routes
-  yet — blacklist entries are managed via `ml-service/scripts/seed_blacklist.py`
-  for now, both services pointing at the same MongoDB collection.
+- Blacklist edits are not recorded in the audit hash chain (only cases
+  are), so there is no tamper-evident history of who changed what.
 - Rate limits are per-IP and in-memory (reset on restart, not shared
   across instances).

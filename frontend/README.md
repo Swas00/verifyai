@@ -24,7 +24,7 @@ Log in with the officer account seeded via `backend/scripts/seedOfficer.js`
 
 ## Structure
 
-- `src/pages/` — `Login`, `Dashboard`, `CaseDetail` (one per route)
+- `src/pages/` — `Login`, `Dashboard`, `CaseDetail`, `Blacklist` (admin only, `/blacklist`)
 - `src/components/` — `UploadPanel`, `RiskCard`, `CaseHistory`, `AlertFeed`
 - `src/hooks/` — `useAuth` (JWT in localStorage, React context), `useScreening`
 - `src/services/api.js` — all backend calls, axios instance with the

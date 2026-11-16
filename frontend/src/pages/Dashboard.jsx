@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.jsx";
 import { useScreening } from "../hooks/useScreening";
 import { listCases } from "../services/api";
@@ -34,6 +35,11 @@ export default function Dashboard() {
       <header className="flex items-center justify-between bg-white px-6 py-4 shadow-sm">
         <h1 className="text-lg font-bold text-slate-900">VerifyAI</h1>
         <div className="flex items-center gap-4 text-sm text-slate-600">
+          {officer?.role === "admin" && (
+            <Link to="/blacklist" className="text-blue-600 hover:underline">
+              Blacklist
+            </Link>
+          )}
           <span>{officer?.name}</span>
           <button onClick={logout} className="text-slate-500 hover:text-slate-800">
             Log out

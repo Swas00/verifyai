@@ -35,4 +35,20 @@ export function verifyAuditChain() {
   return api.get("/audit/verify").then((res) => res.data);
 }
 
+export function listBlacklist(page = 1, q = "", limit = 20) {
+  return api.get("/blacklist", { params: { page, limit, q: q || undefined } }).then((res) => res.data);
+}
+
+export function createBlacklistEntry(entry) {
+  return api.post("/blacklist", entry).then((res) => res.data);
+}
+
+export function updateBlacklistEntry(id, entry) {
+  return api.put(`/blacklist/${id}`, entry).then((res) => res.data);
+}
+
+export function deleteBlacklistEntry(id) {
+  return api.delete(`/blacklist/${id}`);
+}
+
 export default api;

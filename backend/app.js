@@ -6,6 +6,7 @@ const authRoutes = require("./routes/auth");
 const screeningRoutes = require("./routes/screening");
 const casesRoutes = require("./routes/cases");
 const auditRoutes = require("./routes/audit");
+const blacklistRoutes = require("./routes/blacklist");
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
@@ -38,6 +39,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/screening", screeningRoutes);
 app.use("/api/cases", casesRoutes);
 app.use("/api/audit", auditRoutes);
+app.use("/api/blacklist", blacklistRoutes);
 
 app.use(errorHandler);
 

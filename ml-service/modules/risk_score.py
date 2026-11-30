@@ -62,7 +62,13 @@ def aggregate(mrz: dict, face: dict, tamper: dict, blacklist: dict) -> dict:
 
     if blacklist.get("hit"):
         score += WEIGHTS["blacklist_hit"]
-        reasons.append(f"Blacklist hit: {blacklist.get('reason', 'no reason given')}")
+        detail = ""
+        match_type = blacklist.get("match_type")
+        if match_type == "fuzzy_name":
+            detail = f" (approximate name match to {blacklist.get('matched_surname')}, {blacklist.get('similarity', 0):.0%} similar)"
+        elif match_type == "fuzzy_dob":
+            detail = f" (name matches {blacklist.get('matched_surname')}; date of birth differs by one digit)"
+        reasons.append(f"Blacklist hit{detail}: {blacklist.get('reason', 'no reason given')}")
 
     if mrz.get("found") and _expiry_is_past(mrz.get("expiration_date")):
         score += WEIGHTS["expiry_past"]

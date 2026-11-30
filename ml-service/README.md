@@ -89,9 +89,12 @@ against the `trainingdatapro/generated-passports-segmentation` and
   as a forgery signal. Printed-field OCR (EasyOCR on the visual
   inspection zone) is more reliable and is what blacklist lookup and
   display fields use instead.
-- **Blacklist matching is exact** (surname + DOB, uppercase). No fuzzy
-  matching — a one-character spelling difference misses a real hit. This
-  is a known simplification, not a security claim.
+- **Blacklist matching is fuzzy but conservative**: exact surname + DOB;
+  or identical DOB with surname similarity >= 0.85 (Levenshtein, accents
+  and punctuation stripped); or identical surname with a DOB one digit
+  off. Names of 6 letters or fewer effectively need an exact match, and a
+  difference in both name and DOB never matches. Transliteration variants
+  (e.g. MOHAMMED / MUHAMMAD) and reordered names are not handled.
 - Document-type validation is a heuristic: `/analyze` returns 422 when
   no MRZ, printed field, or portrait is found. A non-ID image that happens
   to contain a face still passes.

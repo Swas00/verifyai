@@ -36,7 +36,7 @@ export default function RiskCard({ analysis }) {
         <div className="flex justify-between">
           <dt className="text-slate-500">Blacklist</dt>
           <dd className={`font-medium ${blacklist?.hit ? "text-red-600" : "text-slate-800"}`}>
-            {blacklist?.checked ? (blacklist.hit ? "HIT" : "clear") : "not checked"}
+            {blacklist?.checked ? (blacklist.hit ? (blacklist.match_type && blacklist.match_type !== "exact" ? "HIT (approximate)" : "HIT") : "clear") : "not checked"}
           </dd>
         </div>
       </dl>
